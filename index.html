@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>빙수특공대 | 당신도 빙수특공대에 들어올수있습니다.</title>
+  <meta name="description" content="빙수특공대 — 따분한 직장생활에서 네트워킹능력 및 개인능력 향상을 하고싶은 누구나 참여 가능">
+  <meta name="theme-color" content="#050E1F">
+  <link rel="icon" type="image/png" href="images/emblem.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    /* =========================================================
+       Design tokens (Toss style)
+       ========================================================= */
+    :root {
+      --blue: #3182F6;
+      --blue-dark: #1B64DA;
+      --blue-light: #E8F3FF;
+      --blue-50: #F2F8FF;
+      --sky: #7CC4FF;
+      --navy: #050E1F;
+      --green: #03B26C;
+      --red: #F04452;
+      --g900: #191F28;
+      --g800: #333D4B;
+      --g700: #4E5968;
+      --g600: #6B7684;
+      --g500: #8B95A1;
+      --g400: #B0B8C1;
+      --g300: #D1D6DB;
+      --g200: #E5E8EB;
+      --g100: #F2F4F6;
+      --g50:  #F9FAFB;
+      --r-lg: 28px;
+      --r-md: 20px;
+      --max: 1100px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --sec: 96px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--g900); background: #fff; line-height: 1.6;
+      word-break: keep-all; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Scroll progress ---------- */
+    .progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 200;
+      background: linear-gradient(90deg, var(--sky), var(--blue));
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 56px; padding: 0 28px; border-radius: 16px;
+      font-size: 1.05rem; font-weight: 700; border: 0; cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); box-shadow: 0 10px 24px rgba(49,130,246,.35); }
+    .btn-secondary { background: var(--blue-light); color: var(--blue); }
+    .btn-secondary:hover { background: #D6E9FF; }
+    .btn-glass { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(8px); }
+    .btn-glass:hover { background: rgba(255,255,255,.18); }
+    .btn-sm { height: 40px; padding: 0 16px; border-radius: 10px; font-size: .92rem; }
+
+    /* ---------- Header ---------- */
+    header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      background: rgba(255,255,255,.86);
+      backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--g100);
+      transition: background .35s, border-color .35s;
+    }
+    .nav { display: flex; align-items: center; height: 64px; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { height: 32px; width: auto; filter: drop-shadow(0 2px 6px rgba(49,130,246,.35)); transition: transform .4s var(--ease); }
+    .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-text b {
+      font-size: 1.28rem; font-weight: 900; letter-spacing: -.055em; color: var(--g900); transition: color .35s;
+    }
+    .brand-text b span {
+      background: linear-gradient(135deg, #5AB8FF 0%, var(--blue) 55%, var(--blue-dark) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .brand-text small {
+      margin-top: 4px; font-size: .56rem; font-weight: 800; letter-spacing: .3em; color: var(--g500); transition: color .35s;
+    }
+    .nav ul { display: flex; gap: 2px; list-style: none; margin-left: auto; }
+    .nav ul a {
+      display: block; padding: 8px 14px; border-radius: 10px;
+      font-size: .95rem; font-weight: 600; color: var(--g700); transition: background .2s, color .2s;
+    }
+    .nav ul a:hover { background: var(--g100); }
+    .nav ul a.active { color: var(--blue); }
+    .menu-btn {
+      display: none; margin-left: auto; width: 40px; height: 40px; border-radius: 10px;
+      background: none; border: 0; cursor: pointer; font-size: 1.4rem; color: var(--g800);
+    }
+    /* header over dark hero */
+    header.on-dark { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    header.on-dark .brand-text b { color: #fff; }
+    header.on-dark .brand-text small { color: rgba(255,255,255,.5); }
+    header.on-dark .nav ul a { color: rgba(255,255,255,.75); }
+    header.on-dark .nav ul a:hover { background: rgba(255,255,255,.1); color: #fff; }
+    header.on-dark .menu-btn { color: #fff; }
+
+    /* ---------- Common section ---------- */
+    section { padding: var(--sec) 0; }
+    .eyebrow { display: inline-block; font-size: 1rem; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+    .title { font-size: clamp(1.75rem, 3.8vw, 2.7rem); font-weight: 800; line-height: 1.3; letter-spacing: -.035em; }
+    .desc { font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--g600); margin-top: 14px; line-height: 1.7; }
+    .bg-grey { background: var(--g50); }
+    .sec-body { margin-top: 44px; }
+
+    /* ---------- Fade-up on enter ---------- */
+    .fade-up {
+      opacity: 0; transform: translateY(44px);
+      transition: opacity .9s var(--ease), transform .9s var(--ease);
+      transition-delay: var(--d, 0s);
+    }
+    .fade-up.in { opacity: 1; transform: none; }
+
+    /* ---------- Spotlight hover (cards) ---------- */
+    .spot { position: relative; isolation: isolate; overflow: hidden; }
+    .spot::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(49,130,246,.12), transparent 60%);
+    }
+    .spot:hover::after { opacity: 1; }
+
+    /* =========================================================
+       HERO (dark, immersive)
+       ========================================================= */
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      min-height: min(100vh, 880px); display: flex; align-items: center;
+      padding: 120px 0 90px;
+      background:
+        radial-gradient(900px 520px at 78% 40%, rgba(49,130,246,.32), transparent 65%),
+        radial-gradient(700px 500px at 8% 100%, rgba(124,196,255,.14), transparent 60%),
+        linear-gradient(180deg, #050E1F 0%, #071A36 70%, #0A2348 100%);
+    }
+    #snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero::after {           /* soft fade into next section */
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 80px;
+      background: linear-gradient(180deg, transparent, rgba(10,35,72,.6)); pointer-events: none;
+    }
+    .hero-grid { position: relative; z-index: 2; width: 100%; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      background: rgba(49,130,246,.16); border: 1px solid rgba(124,196,255,.28);
+      color: #A8D6FF; font-weight: 700; font-size: .9rem;
+    }
+    .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 10px var(--sky); }
+    .hero h1 {
+      margin-top: 22px; font-size: clamp(2.3rem, 5.6vw, 4.1rem);
+      font-weight: 800; line-height: 1.22; letter-spacing: -.045em;
+    }
+    .grad {
+      background: linear-gradient(120deg, #A8D6FF 0%, var(--sky) 35%, var(--blue) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero .desc { color: rgba(255,255,255,.72); max-width: 520px; }
+    .hero .target { margin-top: 10px; color: rgba(255,255,255,.45); font-weight: 600; font-size: .95rem; }
+    .hero-btns { display: flex; gap: 10px; margin-top: 34px; flex-wrap: wrap; }
+
+    .hero-visual { position: relative; aspect-ratio: 1; max-width: 480px; width: 100%; justify-self: center; transition: transform .25s ease-out; }
+    .orbit {
+      position: absolute; inset: 6%; border-radius: 50%;
+      border: 1px solid rgba(124,196,255,.18);
+    }
+    .orbit.o2 { inset: 18%; border-style: dashed; border-color: rgba(124,196,255,.22); animation: spin 40s linear infinite; }
+    .orbit.o1::before {
+      content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--sky); box-shadow: 0 0 16px 4px rgba(124,196,255,.7);
+    }
+    .orbit.o1 { animation: spin 16s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .emblem-glow {
+      position: absolute; inset: 22%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(49,130,246,.55), transparent 65%); filter: blur(20px);
+      animation: breathe 5s ease-in-out infinite;
+    }
+    @keyframes breathe { 50% { transform: scale(1.12); opacity: .75; } }
+    .hero-emblem {
+      position: absolute; left: 50%; top: 50%; width: 56%;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 22px rgba(90,184,255,.55));
+      animation: floaty 6s ease-in-out infinite;
+    }
+    @keyframes floaty { 50% { transform: translate(-50%, calc(-50% - 14px)); } }
+    .chip {
+      position: absolute; display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 14px; white-space: nowrap;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      font-size: .9rem; font-weight: 700; color: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      animation: bob 5s ease-in-out infinite;
+    }
+    .chip i { font-style: normal; font-size: 1.1rem; }
+    .chip.c1 { top: 8%; left: -2%; }
+    .chip.c2 { top: 44%; right: -6%; animation-delay: -1.6s; }
+    .chip.c3 { bottom: 6%; left: 6%; animation-delay: -3.2s; }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+    .scroll-cue {
+      position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,.5); font-size: .78rem; font-weight: 600; letter-spacing: .1em;
+    }
+    .scroll-cue span { width: 22px; height: 34px; border: 2px solid rgba(255,255,255,.35); border-radius: 12px; position: relative; }
+    .scroll-cue span::after {
+      content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px;
+      border-radius: 2px; background: #fff; animation: wheel 1.6s ease-in-out infinite;
+    }
+    @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
+
+    /* =========================================================
+       ABOUT (scroll text + bento)
+       ========================================================= */
+    .scroll-text {
+      margin-top: 22px; max-width: 880px;
+      font-size: clamp(1.3rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.5; letter-spacing: -.025em;
+    }
+    .scroll-text .w { color: var(--g200); transition: color .25s; }
+    .scroll-text .w.lit { color: var(--g900); }
+    .scroll-text .w.blue.lit { color: var(--blue); }
+
+    .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card {
+      background: var(--g50); border-radius: var(--r-lg); padding: 26px;
+      transition: transform .35s var(--ease), box-shadow .35s;
+      display: flex; flex-direction: column; min-height: 220px;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0,27,55,.08); }
+    .span2 { grid-column: span 2; }
+    .card .k { font-size: .95rem; font-weight: 700; color: var(--g600); }
+    .card .big { margin-top: 4px; font-size: clamp(2.4rem, 4.4vw, 3.4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+    .card .big small { font-size: 1.3rem; margin-left: 2px; color: var(--g700); }
+    .card .sub { margin-top: auto; padding-top: 14px; font-size: .92rem; color: var(--g600); }
+
+    .faces { display: flex; margin-top: 18px; }
+    .faces img {
+      width: 58px; height: 58px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #fff; margin-left: -12px; box-shadow: 0 4px 12px rgba(0,27,55,.12);
+      transition: transform .3s var(--ease);
+    }
+    .faces img:first-child { margin-left: 0; }
+    .card:hover .faces img { transform: translateY(-4px); }
+    .card:hover .faces img:nth-child(2) { transition-delay: .05s; }
+    .card:hover .faces img:nth-child(3) { transition-delay: .1s; }
+    .card:hover .faces img:nth-child(4) { transition-delay: .15s; }
+    .names { margin-top: 10px; font-size: .85rem; color: var(--g500); font-weight: 600; }
+
+    .ticker { margin-top: 14px; height: 30px; overflow: hidden; }
+    .ticker ul { list-style: none; animation: tick 7.5s var(--ease) infinite; }
+    .ticker li { height: 30px; display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--blue); white-space: nowrap; font-size: clamp(.86rem, 1.6vw, 1rem); }
+    @keyframes tick {
+      0%, 27% { transform: translateY(0); }
+      33%, 60% { transform: translateY(-30px); }
+      66%, 93% { transform: translateY(-60px); }
+      100% { transform: translateY(-90px); }
+    }
+    .game { position: relative; margin-top: 10px; font-size: 3rem; line-height: 1; width: fit-content; animation: hop 1.8s var(--ease) infinite; }
+    .game::after {
+      content: "+1"; position: absolute; right: -26px; top: 0; font-size: .95rem; font-weight: 800; color: var(--blue);
+      animation: plus 1.8s ease-out infinite;
+    }
+    @keyframes hop { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-12px) rotate(-8deg); } 55% { transform: translateY(0) rotate(4deg); } }
+    @keyframes plus { 0%, 25% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 80%, 100% { opacity: 0; transform: translateY(-16px); } }
+
+    .timeline { list-style: none; margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 12px; right: 12px; top: 11px; height: 2px; background: var(--g200); }
+    .timeline .fill { position: absolute; left: 12px; top: 11px; height: 2px; width: 0; background: var(--blue); transition: width .7s var(--ease); }
+    .timeline li { position: relative; font-size: .86rem; font-weight: 600; color: var(--g500); transition: color .3s; }
+    .timeline li::before {
+      content: ""; display: block; width: 24px; height: 24px; border-radius: 50%; margin-bottom: 10px;
+      background: #fff; border: 2px solid var(--g300); transition: .3s; position: relative; z-index: 1;
+    }
+    .timeline li.on { color: var(--g900); }
+    .timeline li.on::before { border-color: var(--blue); background: var(--blue); box-shadow: 0 0 0 5px var(--blue-light); }
+    .timeline li b { display: block; font-size: .78rem; color: var(--blue); }
+
+    .card.est {
+      background: linear-gradient(135deg, #3B8CFF 0%, var(--blue) 45%, var(--blue-dark) 100%); color: #fff; overflow: hidden; position: relative;
+    }
+    .card.est .k { color: rgba(255,255,255,.75); }
+    .card.est .big { color: #fff; }
+    .card.est .sub { color: rgba(255,255,255,.85); font-weight: 700; font-size: 1rem; }
+    .card.est .mark {
+      position: absolute; right: -30px; bottom: -40px; width: 260px; opacity: .16;
+      transition: transform .6s var(--ease), opacity .4s;
+    }
+    .card.est:hover .mark { transform: rotate(-10deg) scale(1.06); opacity: .26; }
+    .card.est .co-name { font-size: .78rem; font-weight: 800; letter-spacing: .24em; color: rgba(255,255,255,.7); margin-top: 6px; }
+
+    /* =========================================================
+       TEAM
+       ========================================================= */
+    .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .member {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+      background: #F1F1F1; border-radius: var(--r-lg);
+      transition: transform .35s var(--ease), box-shadow .35s;
+    }
+    .member:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,27,55,.12); }
+    .member img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; transition: transform .6s var(--ease); }
+    .member:hover img { transform: scale(1.04); }
+    .member-info { position: absolute; inset: 0 auto 0 0; width: 52%; padding: 9% 0 0 8%; z-index: 1; }
+    .member .role {
+      display: inline-block; padding: 4px 10px; border-radius: 8px;
+      background: var(--blue-light); color: var(--blue); font-size: .8rem; font-weight: 700;
+    }
+    .member .name { margin-top: 10px; font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 800; letter-spacing: -.02em; }
+    .member .quote { margin-top: 6px; font-size: .92rem; color: var(--g700); line-height: 1.5; }
+    .member ul { list-style: none; margin-top: 12px; font-size: .82rem; color: var(--g600); }
+    .member li::before { content: "· "; }
+
+    /* =========================================================
+       BUSINESS
+       ========================================================= */
+    .biz-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .biz-tab { display: block; background: #fff; border-radius: var(--r-md); padding: 26px; transition: transform .3s var(--ease), box-shadow .3s; }
+    .biz-tab:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,27,55,.08); }
+    .biz-tab .ico { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; font-size: 1.5rem; background: var(--blue-light); }
+    .biz-tab h3 { margin-top: 16px; font-size: 1.15rem; font-weight: 700; }
+    .biz-tab p { margin-top: 4px; color: var(--g600); font-size: .94rem; }
+    .biz-tab .more { display: inline-block; margin-top: 12px; color: var(--blue); font-weight: 700; font-size: .9rem; transition: transform .2s; }
+    .biz-tab:hover .more { transform: translateX(4px); }
+
+    .detail { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+    .detail.reverse .detail-text { order: 2; }
+    .detail .num { font-size: .95rem; font-weight: 800; color: var(--blue); }
+    .checks { list-style: none; margin-top: 22px; display: grid; gap: 10px; }
+    .checks li { display: flex; gap: 12px; align-items: flex-start; color: var(--g700); font-size: 1rem; }
+    .checks li::before {
+      content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 50%;
+      display: grid; place-items: center; margin-top: 1px;
+      background: var(--blue-light); color: var(--blue); font-size: .8rem; font-weight: 800;
+    }
+    .visual { position: relative; background: var(--g50); border-radius: var(--r-lg); padding: 24px; overflow: hidden; }
+    .bg-grey .visual { background: #fff; box-shadow: 0 8px 30px rgba(0,27,55,.05); }
+    .visual-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .visual-head .label { font-weight: 700; color: var(--g800); }
+    .live { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; color: var(--red); }
+    .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: blink 1.2s infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+
+    /* 1. Map */
+    .map-wrap { position: relative; margin-top: 12px; }
+    .map-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .seoul { fill: var(--blue-50); stroke: #A9CCFB; stroke-width: 2; stroke-linejoin: round; }
+    .river { fill: none; stroke: #BBD8FF; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+    .map-label { font-size: 13px; font-weight: 700; fill: #7FAEF0; }
+    .pin-inner { transform-box: fill-box; transform-origin: 50% 100%; animation: pinDrop .55s var(--ease) both; }
+    .pin-inner.hot .pin-body { fill: var(--red); }
+    .pin-body { fill: var(--blue); }
+    .pin-shadow { fill: rgba(25,31,40,.15); }
+    .pin-ring { fill: none; stroke: var(--blue); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring 1s ease-out .2s; }
+    @keyframes pinDrop { 0% { opacity: 0; transform: translateY(-40px) scale(.6); } 60% { opacity: 1; transform: translateY(3px) scale(1.05); } 100% { opacity: 1; transform: none; } }
+    @keyframes ring { 0% { opacity: .8; transform: scale(.3); } 100% { opacity: 0; transform: scale(2.4); } }
+    .pins.fade { transition: opacity .6s; opacity: 0; }
+    .map-counter { position: absolute; left: 0; top: 0; background: #fff; border-radius: 16px; padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,27,55,.08); }
+    .map-counter .t { display: block; font-size: .78rem; color: var(--g600); font-weight: 600; }
+    .map-counter b { font-size: 1.5rem; font-weight: 800; color: var(--blue); letter-spacing: -.02em; }
+    .feed { list-style: none; margin-top: 12px; display: grid; gap: 8px; min-height: 148px; }
+    .feed li { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 9px 14px; font-size: .92rem; color: var(--g800); animation: slideIn .45s var(--ease) both; }
+    .feed li .tag { margin-left: auto; font-size: .78rem; font-weight: 700; color: var(--green); white-space: nowrap; }
+    .feed li .dot { width: 30px; height: 30px; border-radius: 10px; background: var(--blue-light); display: grid; place-items: center; flex: none; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+    /* 2. AI agent */
+    .agent { position: relative; aspect-ratio: 1 / .8; margin-top: 26px; }
+    .agent svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .agent line { stroke: var(--g300); stroke-width: 2; stroke-dasharray: 6 7; vector-effect: non-scaling-stroke; transition: stroke .3s; }
+    .agent line.on { stroke: var(--blue); animation: flow .6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -26; } }
+    .core {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 28%; aspect-ratio: 1; border-radius: 50%;
+      background: var(--blue); color: #fff; display: grid; place-items: center; text-align: center;
+      box-shadow: 0 12px 30px rgba(49,130,246,.35); z-index: 2;
+    }
+    .core b { display: block; font-size: clamp(.78rem, 1.5vw, .98rem); font-weight: 800; line-height: 1.3; }
+    .core .bot { font-size: clamp(1.5rem, 3.4vw, 2.2rem); line-height: 1; }
+    .core::before, .core::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--blue); animation: pulse 2.4s ease-out infinite; z-index: -1; }
+    .core::after { animation-delay: 1.2s; }
+    @keyframes pulse { from { transform: scale(1); opacity: .5; } to { transform: scale(1.6); opacity: 0; } }
+    .node { position: absolute; transform: translate(-50%, -50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform .35s var(--ease); }
+    .node .ic { width: clamp(46px, 7.6vw, 62px); aspect-ratio: 1; border-radius: 18px; background: #fff; display: grid; place-items: center; font-size: clamp(1.3rem, 2.5vw, 1.65rem); box-shadow: 0 6px 18px rgba(0,27,55,.08); border: 2px solid transparent; transition: border-color .3s, box-shadow .3s; }
+    .bg-grey .visual .node .ic { background: var(--g50); }
+    .node span { font-size: clamp(.72rem, 1.4vw, .85rem); font-weight: 700; color: var(--g700); white-space: nowrap; }
+    .node.on { transform: translate(-50%, -50%) scale(1.12); }
+    .node.on .ic { border-color: var(--blue); box-shadow: 0 10px 24px rgba(49,130,246,.3); }
+    .node.on span { color: var(--blue); }
+    .log { margin-top: 12px; background: var(--g900); border-radius: 18px; padding: 14px 18px; font-size: .86rem; color: #C9D1DA; min-height: 134px; display: grid; gap: 6px; align-content: start; }
+    .log div { display: flex; gap: 8px; animation: slideIn .35s var(--ease) both; }
+    .log .who { color: #64A8FF; font-weight: 700; flex: none; }
+    .log .ok { margin-left: auto; color: #3DD68C; font-weight: 700; flex: none; }
+    .log .run { margin-left: auto; color: var(--g500); flex: none; }
+
+    /* 3. Career */
+    .career { display: grid; gap: 12px; margin-top: 14px; }
+    .applicant { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 18px; padding: 14px 18px; }
+    .steps-card { background: #fff; border-radius: 18px; padding: 16px 18px; }
+    .avatar { width: 46px; height: 46px; border-radius: 50%; background: var(--blue-light); display: grid; place-items: center; font-size: 1.45rem; flex: none; }
+    .applicant b { display: block; font-size: 1rem; }
+    .applicant span { font-size: .85rem; color: var(--g600); }
+    .applicant .goal { margin-left: auto; text-align: right; }
+    .applicant .goal span { display: block; }
+    .applicant .goal strong { font-size: 1.05rem; color: var(--blue); }
+    .bar { height: 8px; border-radius: 99px; background: var(--g100); overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 99px; transition: width .6s var(--ease); }
+    .c-steps { list-style: none; margin-top: 12px; display: grid; gap: 9px; }
+    .c-steps li { display: flex; align-items: center; gap: 10px; color: var(--g500); font-size: .95rem; font-weight: 600; transition: color .3s; }
+    .c-steps li .ck { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--g200); flex: none; display: grid; place-items: center; font-size: .72rem; color: #fff; transition: .3s; }
+    .c-steps li.done { color: var(--g800); }
+    .c-steps li.done .ck { background: var(--blue); border-color: var(--blue); }
+    .c-steps li.now { color: var(--blue); }
+    .c-steps li.now .ck { border-color: var(--blue); }
+    .pass { border-radius: 18px; padding: 16px; text-align: center; background: var(--g100); color: var(--g500); transition: background .4s, color .4s; }
+    .pass.show { background: var(--blue); color: #fff; animation: pop .5s var(--ease); }
+    @keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.04); } 100% { transform: none; } }
+    .pass small { display: block; opacity: .85; font-weight: 600; }
+    .pass b { font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 800; letter-spacing: -.02em; }
+    .companies { display: flex; flex-wrap: wrap; gap: 8px; }
+    .co { padding: 7px 13px; border-radius: 12px; background: #fff; color: var(--g600); font-weight: 700; font-size: .88rem; border: 1.5px solid var(--g200); transition: .3s; }
+    .co.now { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+    .co.done { color: var(--green); border-color: #B5EBD2; }
+    .co.done::before { content: "✓ "; }
+
+    /* =========================================================
+       JOIN / CTA / FOOTER
+       ========================================================= */
+    .join-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .j-step { background: #fff; border-radius: var(--r-md); padding: 26px; position: relative; }
+    .j-step .no { width: 40px; height: 40px; border-radius: 12px; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 800; }
+    .j-step h3 { margin-top: 16px; font-size: 1.15rem; font-weight: 700; }
+    .join-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
+    .info { background: #fff; border-radius: var(--r-md); padding: 22px 26px; }
+    .info span { color: var(--g500); font-weight: 600; font-size: .9rem; }
+    .info p { margin-top: 4px; font-weight: 700; font-size: 1.04rem; color: var(--g800); }
+    .info a { color: var(--blue); word-break: break-all; }
+
+    .cta-band {
+      position: relative; overflow: hidden; color: #fff; text-align: center;
+      border-radius: 32px; padding: 72px 24px;
+      background:
+        radial-gradient(600px 300px at 50% 0%, rgba(49,130,246,.45), transparent 70%),
+        linear-gradient(180deg, #071A36, #050E1F);
+    }
+    .cta-band .cta-mark { width: 110px; margin: 0 auto 22px; filter: drop-shadow(0 0 20px rgba(90,184,255,.6)); animation: floatS 5s ease-in-out infinite; }
+    @keyframes floatS { 50% { transform: translateY(-8px); } }
+    .cta-band .title { color: #fff; }
+    .cta-band .desc { color: rgba(255,255,255,.7); max-width: 560px; margin-left: auto; margin-right: auto; }
+    .cta-band .hero-btns { justify-content: center; }
+
+    footer { padding: 36px 0 44px; color: var(--g500); font-size: .88rem; border-top: 1px solid var(--g100); }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer .brand-mark { height: 26px; }
+    footer .brand-text b { font-size: 1.05rem; }
+
+    /* =========================================================
+       Responsive
+       ========================================================= */
+    @media (max-width: 960px) {
+      :root { --sec: 80px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-visual { max-width: 380px; order: -1; }
+      .detail { grid-template-columns: 1fr; gap: 32px; }
+      .detail.reverse .detail-text { order: 0; }
+      .team-grid { grid-template-columns: 1fr; }
+      .biz-tabs, .join-steps { grid-template-columns: 1fr; }
+      .bento { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      :root { --sec: 64px; }
+      .sec-body { margin-top: 32px; }
+      .menu-btn { display: block; }
+      .nav .btn-sm { display: none; }
+      .nav ul {
+        position: absolute; top: 64px; left: 0; right: 0; margin: 0;
+        flex-direction: column; gap: 0; padding: 0 12px; background: #fff;
+        max-height: 0; overflow: hidden; transition: max-height .3s var(--ease), padding .3s;
+        box-shadow: 0 12px 24px rgba(0,27,55,.08);
+      }
+      .nav ul.open { max-height: 320px; padding: 8px 12px 16px; }
+      .nav ul a, header.on-dark .nav ul a { padding: 14px 12px; font-size: 1.02rem; color: var(--g800); }
+      .hero { padding: 96px 0 76px; min-height: auto; }
+      .hero-visual { max-width: 290px; }
+      .chip { font-size: .78rem; padding: 7px 11px; border-radius: 11px; }
+      .chip.c2 { right: -4%; }
+      .hero-btns .btn { flex: 1 1 100%; }
+      .scroll-cue { display: none; }
+      .bento { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .bento .span2, .bento .members { grid-column: span 2; }
+      .card { min-height: 0; padding: 22px; border-radius: 22px; }
+      .timeline { grid-template-columns: 1fr; gap: 14px; }
+      .timeline::before { left: 11px; right: auto; top: 12px; bottom: 12px; width: 2px; height: auto; }
+      .timeline .fill { display: none; }
+      .timeline li { display: flex; align-items: center; gap: 12px; }
+      .timeline li::before { margin: 0; flex: none; }
+      .join-info { grid-template-columns: 1fr; }
+      .member { aspect-ratio: auto; }
+      .member img { position: static; height: auto; aspect-ratio: 4 / 3; }
+      .member:hover img { transform: none; }
+      .member-info { position: static; width: 100%; padding: 18px 22px 24px; }
+      .visual { padding: 18px; border-radius: 22px; }
+      .map-counter b { font-size: 1.2rem; }
+      .cta-band { border-radius: 24px; padding: 56px 20px; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header id="header" class="on-dark">
+    <nav class="container nav">
+      <a href="#home" class="brand" aria-label="빙수특공대 홈">
+        <img class="brand-mark" src="images/emblem.png" alt="">
+        <span class="brand-text"><b><span>빙수</span>특공대</b><small>BINGSU COMMANDO</small></span>
+      </a>
+      <ul id="navMenu">
+        <li><a href="#about">회사소개</a></li>
+        <li><a href="#team">구성원</a></li>
+        <li><a href="#business">사업영역</a></li>
+        <li><a href="#join">참여방법</a></li>
+      </ul>
+      <a href="https://forms.gle/example" target="_blank" rel="noopener" class="btn btn-primary btn-sm">서베이 참여하기</a>
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <canvas id="snow"></canvas>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill fade-up">빙수특공대(Bingsu_commando)</span>
+        <h1 class="fade-up" style="--d:.1s">당신도 <span class="grad">빙수특공대</span>에<br>들어올수있습니다.</h1>
+        <p class="desc fade-up" style="--d:.2s">빙수특공대 — 따분한 직장생활에서 네트워킹능력 및 개인능력 향상을 하고싶은 누구나 참여 가능</p>
+        <p class="target fade-up" style="--d:.25s">대상: 빙수특공대에 관심 있는 누구나</p>
+        <div class="hero-btns fade-up" style="--d:.35s">
+          <a href="https://forms.gle/example" target="_blank" rel="noopener" class="btn btn-primary">서베이 참여하기</a>
+          <a href="#join" class="btn btn-glass">참여 방법 보기</a>
+        </div>
+      </div>
+      <div class="hero-visual fade-up" id="heroVisual" style="--d:.2s">
+        <div class="orbit o1"></div>
+        <div class="orbit o2"></div>
+        <div class="emblem-glow"></div>
+        <img class="hero-emblem" src="images/emblem.png" alt="빙수특공대 엠블럼">
+        <span class="chip c1"><i>🍽️</i>맛집 발굴 평가단</span>
+        <span class="chip c2"><i>🤖</i>AI 온라인 부업</span>
+        <span class="chip c3"><i>🎯</i>취업 지원 컨설팅</span>
+      </div>
+    </div>
+    <a href="#about" class="scroll-cue" aria-label="아래로 스크롤"><span></span>SCROLL</a>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="container">
+      <span class="eyebrow fade-up">회사소개</span>
+      <h2 class="title fade-up" style="--d:.1s">빙수게임 한 판에서<br>시작된 회사예요</h2>
+      <p class="scroll-text" id="scrollText">회사 동아리 네 명이 [빙수게임] 한 판으로 뭉쳤어요. 게임처럼 빠르게 판단하고, 빙수처럼 시원하게 해결하는 팀. 그렇게 [빙수특공대가] 시작됐어요.</p>
+
+      <div class="bento sec-body">
+        <div class="card spot span2 members fade-up">
+          <span class="k">창립 멤버</span>
+          <span class="big"><span data-count="4">0</span><small>명</small></span>
+          <div class="faces">
+            <img src="images/face-dupal.jpg" alt="정두팔" title="정두팔 · CEO">
+            <img src="images/face-dragoniron.jpg" alt="최용철" title="최용철 · CFO">
+            <img src="images/face-strawberry.jpg" alt="정딸기" title="정딸기 · 경영전략실 상무">
+            <img src="images/face-iamsam.jpg" alt="오앰쌤" title="오앰쌤 · 경영전략실 대리">
+          </div>
+          <span class="names">정두팔 · 최용철 · 정딸기 · 오앰쌤</span>
+          <span class="sub">회사 동아리 멤버 4인으로 출발했어요</span>
+        </div>
+        <div class="card spot fade-up" style="--d:.1s">
+          <span class="k">사업 영역</span>
+          <span class="big"><span data-count="3">0</span><small>개</small></span>
+          <div class="ticker"><ul>
+            <li>🍽️ 맛집 발굴</li><li>🤖 온라인 부업</li><li>🎯 취업 컨설팅</li><li>🍽️ 맛집 발굴</li>
+          </ul></div>
+          <span class="sub">일상에 필요한 세 가지</span>
+        </div>
+        <div class="card spot fade-up" style="--d:.2s">
+          <span class="k">시작이 된 게임</span>
+          <span class="big"><span data-count="1">0</span><small>판</small></span>
+          <div class="game">🍧</div>
+          <span class="sub">빙수게임 한 판이 회사가 됐어요</span>
+        </div>
+        <div class="card spot span2 fade-up">
+          <span class="k">빙수특공대가 걸어온 길</span>
+          <ol class="timeline" id="timeline">
+            <span class="fill" id="timelineFill"></span>
+            <li>회사 동아리 결성</li>
+            <li>빙수게임으로 하나 되기</li>
+            <li><b>EST. 2026</b>빙수특공대 창립</li>
+            <li>새 특공대원 모집 중</li>
+          </ol>
+          <span class="sub">네 명의 동아리가 하나의 회사가 되기까지</span>
+        </div>
+        <a href="#join" class="card est span2 fade-up" style="--d:.1s">
+          <img class="mark" src="images/emblem-white.png" alt="">
+          <span class="k">ESTABLISHED</span>
+          <span class="big">EST. 2026</span>
+          <span class="co-name">BINGSU COMMANDO CO., LTD.</span>
+          <span class="sub">지금 새로운 특공대원을 모집하고 있어요 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM ================= -->
+  <section id="team" class="bg-grey">
+    <div class="container">
+      <span class="eyebrow fade-up">구성원</span>
+      <h2 class="title fade-up" style="--d:.1s">빙수특공대를 이끄는<br>네 명의 특공대원</h2>
+      <div class="team-grid sec-body">
+        <article class="member fade-up">
+          <img src="picture/dupal.png" alt="정두팔 CEO 프로필 사진">
+          <div class="member-info">
+            <span class="role">CEO</span>
+            <p class="name">정두팔</p>
+            <p class="quote">시작은 게임이었지만,<br>목표는 진심입니다.</p>
+            <ul><li>빙수특공대 창립 멤버</li><li>회사 총괄 · 대외 협력</li><li>신규 사업 기획 총괄</li></ul>
+          </div>
+        </article>
+        <article class="member fade-up" style="--d:.1s">
+          <img src="picture/dragoniron.png" alt="최용철 CFO 프로필 사진">
+          <div class="member-info">
+            <span class="role">CFO</span>
+            <p class="name">최용철</p>
+            <p class="quote">숫자는 정직합니다.<br>꼼꼼함으로 신뢰를 지킵니다.</p>
+            <ul><li>빙수특공대 창립 멤버</li><li>재무 · 회계 총괄</li><li>사업별 수익성 분석</li></ul>
+          </div>
+        </article>
+        <article class="member fade-up">
+          <img src="picture/strawberry.png" alt="정딸기 상무 프로필 사진">
+          <div class="member-info">
+            <span class="role">경영전략실 상무</span>
+            <p class="name">정딸기</p>
+            <p class="quote">한 걸음 앞을 내다보는<br>전략을 그립니다.</p>
+            <ul><li>빙수특공대 창립 멤버</li><li>경영 전략 수립 · 실행</li><li>사업 영역 확장 기획</li></ul>
+          </div>
+        </article>
+        <article class="member fade-up" style="--d:.1s">
+          <img src="picture/iamsam.png" alt="오앰쌤 대리 프로필 사진">
+          <div class="member-info">
+            <span class="role">경영전략실 대리</span>
+            <p class="name">오앰쌤</p>
+            <p class="quote">현장에서 답을 찾는<br>실행력의 아이콘입니다.</p>
+            <ul><li>빙수특공대 창립 멤버</li><li>전략 과제 실행 · 운영</li><li>고객 응대 · 현장 조사</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BUSINESS overview ================= -->
+  <section id="business">
+    <div class="container">
+      <span class="eyebrow fade-up">사업영역</span>
+      <h2 class="title fade-up" style="--d:.1s">일상에 필요한 세 가지,<br>빙수특공대가 해결해요</h2>
+      <div class="biz-tabs sec-body">
+        <a href="#biz-food" class="biz-tab spot fade-up" style="background:var(--g50)">
+          <div class="ico">🍽️</div><h3>맛집 발굴 + 평가단</h3>
+          <p>서울 곳곳의 숨은 맛집을 직접 찾아 평가해요</p><span class="more">자세히 보기 →</span>
+        </a>
+        <a href="#biz-online" class="biz-tab spot fade-up" style="--d:.1s;background:var(--g50)">
+          <div class="ico">🤖</div><h3>온라인 부업</h3>
+          <p>AI 에이전트로 다양한 온라인 부업을 운영해요</p><span class="more">자세히 보기 →</span>
+        </a>
+        <a href="#biz-career" class="biz-tab spot fade-up" style="--d:.2s;background:var(--g50)">
+          <div class="ico">🎯</div><h3>취업 지원 컨설팅</h3>
+          <p>개인 맞춤형 컨설팅으로 대기업 취업을 도와요</p><span class="more">자세히 보기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 01. 맛집 발굴 ===== -->
+  <section id="biz-food" class="bg-grey">
+    <div class="container detail">
+      <div class="detail-text">
+        <span class="num fade-up">01 · 맛집 발굴 + 평가단</span>
+        <h2 class="title fade-up" style="--d:.1s">서울 구석구석,<br>맛집은 저희가<br>먼저 찾아요</h2>
+        <p class="desc fade-up" style="--d:.2s">특공대원이 직접 발로 뛰며 숨은 맛집을 발굴하고, 맛 · 서비스 · 가성비를 꼼꼼하게 평가해요.</p>
+        <ul class="checks fade-up" style="--d:.3s">
+          <li>지역별 숨은 맛집 현장 탐방</li>
+          <li>메뉴 · 서비스 · 가성비 3단계 평가</li>
+          <li>테마별 맛집 리스트 큐레이션</li>
+        </ul>
+      </div>
+      <div class="visual fade-up" style="--d:.15s">
+        <div class="visual-head"><span class="label">🗺️ 서울 맛집 발굴 지도</span><span class="live">LIVE</span></div>
+        <div class="map-wrap">
+          <svg id="seoulMap" viewBox="0 0 600 470" aria-label="서울 지도 위에 발굴한 맛집 위치가 하나씩 표시되는 애니메이션">
+            <path id="seoulShape" class="seoul"></path>
+            <path id="hanRiver" class="river"></path>
+            <text id="riverLabel" class="map-label">한강</text>
+            <g id="pins" class="pins"></g>
+          </svg>
+          <div class="map-counter"><span class="t">발굴한 맛집</span><b><span id="foodCount">0</span>곳</b></div>
+        </div>
+        <ul class="feed" id="foodFeed"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02. 온라인 부업 ===== -->
+  <section id="biz-online">
+    <div class="container detail reverse">
+      <div class="detail-text">
+        <span class="num fade-up">02 · 온라인 부업</span>
+        <h2 class="title fade-up" style="--d:.1s">AI 에이전트가<br>부업을 대신<br>굴려요</h2>
+        <p class="desc fade-up" style="--d:.2s">AI 에이전트를 기반으로 유튜브, 릴스, 중고거래 등 다양한 온라인 부업 서비스를 동시에 운영해요.</p>
+        <ul class="checks fade-up" style="--d:.3s">
+          <li>유튜브 · 릴스 숏폼 콘텐츠 제작 자동화</li>
+          <li>중고거래 시세 분석 · 판매글 작성</li>
+          <li>블로그 · 스마트스토어 운영 지원</li>
+        </ul>
+      </div>
+      <div class="visual fade-up" style="--d:.15s">
+        <div class="visual-head"><span class="label">🤖 AI 에이전트 작업 현황</span><span class="live">실행 중</span></div>
+        <div class="agent" id="agent">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" id="agentLines"></svg>
+          <div class="core"><div><div class="bot">🤖</div><b>AI<br>에이전트</b></div></div>
+        </div>
+        <div class="log" id="agentLog"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03. 취업 컨설팅 ===== -->
+  <section id="biz-career" class="bg-grey">
+    <div class="container detail">
+      <div class="detail-text">
+        <span class="num fade-up">03 · 취업 지원 컨설팅</span>
+        <h2 class="title fade-up" style="--d:.1s">나에게 꼭 맞는<br>컨설팅으로<br>대기업까지</h2>
+        <p class="desc fade-up" style="--d:.2s">강점 진단부터 서류, 면접까지 개인 맞춤형 취업 컨설팅으로 SK, 삼성, 네이버 등 국내 주요 대기업 취업을 함께 준비해요.</p>
+        <ul class="checks fade-up" style="--d:.3s">
+          <li>1:1 강점 진단 · 직무 매칭</li>
+          <li>기업별 맞춤 이력서 · 자기소개서 첨삭</li>
+          <li>실전형 직무 · 인성 모의면접</li>
+        </ul>
+      </div>
+      <div class="visual fade-up" style="--d:.15s">
+        <div class="visual-head"><span class="label">🎯 맞춤형 취업 컨설팅</span><span class="live">진행 중</span></div>
+        <div class="career">
+          <div class="applicant">
+            <div class="avatar" id="cAvatar">🙋</div>
+            <div><b id="cName">지원자 A</b><span id="cJob">마케팅 직무</span></div>
+            <div class="goal"><span>목표 기업</span><strong id="cGoal">SK</strong></div>
+          </div>
+          <div class="steps-card">
+            <div class="bar"><i id="cBar"></i></div>
+            <ul class="c-steps" id="cSteps">
+              <li><span class="ck">✓</span>강점 진단 · 직무 매칭</li>
+              <li><span class="ck">✓</span>맞춤 이력서 · 자기소개서</li>
+              <li><span class="ck">✓</span>실전 모의면접</li>
+              <li><span class="ck">✓</span>최종 면접 합격</li>
+            </ul>
+          </div>
+          <div class="pass" id="cPass"><small id="cPassSub">컨설팅 진행 중</small><b id="cPassText">최종 합격까지 함께 달려요</b></div>
+          <div class="companies" id="cCompanies"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOIN ================= -->
+  <section id="join">
+    <div class="container">
+      <span class="eyebrow fade-up">참여 방법</span>
+      <h2 class="title fade-up" style="--d:.1s">세 단계면<br>특공대원이 될 수 있어요</h2>
+      <p class="desc fade-up" style="--d:.2s">대상: 빙수특공대에 관심 있는 누구나</p>
+      <div class="join-steps sec-body">
+        <div class="j-step spot fade-up" style="background:var(--g50)"><div class="no">1</div><h3>페이지 둘러보기</h3></div>
+        <div class="j-step spot fade-up" style="--d:.1s;background:var(--g50)"><div class="no">2</div><h3>"서베이 참여하기" 버튼 클릭</h3></div>
+        <div class="j-step spot fade-up" style="--d:.2s;background:var(--g50)"><div class="no">3</div><h3>구글 폼에 지원</h3></div>
+      </div>
+      <div class="join-info">
+        <div class="info fade-up" style="background:var(--g50)"><span>일정</span><p>합격자 발표: 응모 마감 후 1주 이내 (개별 연락)</p></div>
+        <div class="info fade-up" style="--d:.1s;background:var(--g50)"><span>구글 폼 링크</span><p><a href="https://forms.gle/example" target="_blank" rel="noopener">https://forms.gle/example</a></p></div>
+      </div>
+
+      <div class="cta-band fade-up" style="margin-top:56px">
+        <img class="cta-mark" src="images/emblem.png" alt="">
+        <h2 class="title">당신도 빙수특공대에<br>들어올수있습니다.</h2>
+        <p class="desc">빙수특공대 — 따분한 직장생활에서 네트워킹능력 및 개인능력 향상을 하고싶은 누구나 참여 가능</p>
+        <div class="hero-btns">
+          <a href="https://forms.gle/example" target="_blank" rel="noopener" class="btn btn-primary">서베이 참여하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <a href="#home" class="brand">
+        <img class="brand-mark" src="images/emblem.png" alt="">
+        <span class="brand-text"><b><span>빙수</span>특공대</b><small>BINGSU COMMANDO</small></span>
+      </a>
+      <div>
+        <p>빙수특공대(Bingsu_commando)</p>
+        <p>© <span id="year"></span> 빙수특공대. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = matchMedia('(pointer: fine)').matches;
+
+    /* ---------- Header / progress / nav ---------- */
+    const header = document.getElementById('header');
+    const hero = document.getElementById('home');
+    const progress = document.getElementById('progress');
+    const navLinks = [...document.querySelectorAll('#navMenu a')];
+    const navTargets = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+    const businessEnd = document.getElementById('biz-career');
+
+    function onScroll() {
+      const y = scrollY;
+      header.classList.toggle('on-dark', y < hero.offsetHeight - 70 && !menu.classList.contains('open'));
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+      const pos = y + 140;
+      navLinks.forEach((link, i) => {
+        const s = navTargets[i];
+        const end = s.id === 'business' ? businessEnd.offsetTop + businessEnd.offsetHeight : s.offsetTop + s.offsetHeight;
+        link.classList.toggle('active', pos >= s.offsetTop && pos < end);
+      });
+      updateScrollText();
+    }
+
+    const menu = document.getElementById('navMenu');
+    const menuBtn = document.getElementById('menuBtn');
+    function setMenu(open) {
+      menu.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.textContent = open ? '✕' : '☰';
+      onScroll();
+    }
+    menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+    navLinks.forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    /* ---------- Scroll-highlight text ---------- */
+    const scrollText = document.getElementById('scrollText');
+    scrollText.innerHTML = scrollText.textContent.split(/(\[[^\]]+\]|\s+)/).filter(Boolean).map(t => {
+      if (/^\s+$/.test(t)) return t;
+      const blue = t.startsWith('[');
+      return `<span class="w${blue ? ' blue' : ''}">${blue ? t.slice(1, -1) : t}</span>`;
+    }).join('');
+    const words = [...scrollText.querySelectorAll('.w')];
+    function updateScrollText() {
+      const r = scrollText.getBoundingClientRect();
+      const start = innerHeight * 0.88, end = innerHeight * 0.38;
+      const p = reduceMotion ? 1 : Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height * 0.5)));
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('lit', i < n));
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+
+    /* ---------- Fade-up on enter ---------- */
+    const fadeIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
+        fadeIO.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => fadeIO.observe(el));
+
+    function countUp(el) {
+      const target = +el.dataset.count;
+      let n = 0;
+      const tick = () => { el.textContent = ++n; if (n < target) setTimeout(tick, 500 / target); };
+      tick();
+    }
+
+    /* ---------- Spotlight hover ---------- */
+    document.querySelectorAll('.spot').forEach(el => el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
+
+    /* Run an animation loop only while its element is on screen */
+    function whenVisible(el, loop, threshold = 0.25) {
+      let running = false, visible = false;
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !running) {
+          running = true;
+          loop(() => visible).finally(() => { running = false; });
+        }
+      }, { threshold }).observe(el);
+    }
+
+    /* =========================================================
+       HERO: snow particles + parallax
+       ========================================================= */
+    (function heroFx() {
+      const cv = document.getElementById('snow');
+      const ctx = cv.getContext('2d');
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      let flakes = [], w = 0, h = 0, on = true;
+      function resize() {
+        w = cv.offsetWidth; h = cv.offsetHeight;
+        cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round(Math.min(90, w / 14));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          r: Math.random() * 1.8 + .5, s: Math.random() * .5 + .2,
+          d: Math.random() * .6 - .3, o: Math.random() * .5 + .15, t: Math.random() * 6
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(200,230,255,${f.o})`; ctx.fill();
+          if (!reduceMotion) {
+            f.t += .01; f.y += f.s; f.x += f.d + Math.sin(f.t) * .2;
+            if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+            if (f.x > w + 4) f.x = -4; else if (f.x < -4) f.x = w + 4;
+          }
+        }
+        if (on && !reduceMotion) requestAnimationFrame(draw);
+      }
+      resize(); draw();
+      addEventListener('resize', resize);
+      new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) draw(); }).observe(hero);
+
+      const vis = document.getElementById('heroVisual');
+      if (finePointer && !reduceMotion) {
+        hero.addEventListener('pointermove', e => {
+          const r = hero.getBoundingClientRect();
+          const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+          vis.style.transform = `translate(${dx * -18}px, ${dy * -18}px) rotateX(${dy * 6}deg) rotateY(${dx * -6}deg)`;
+        });
+        hero.addEventListener('pointerleave', () => { vis.style.transform = ''; });
+      }
+    })();
+
+    /* ---------- About timeline ---------- */
+    const tlItems = [...document.querySelectorAll('#timeline li')];
+    const tlFill = document.getElementById('timelineFill');
+    whenVisible(document.getElementById('timeline'), async isVisible => {
+      tlItems.forEach(li => li.classList.remove('on')); tlFill.style.width = '0';
+      for (let i = 0; i < tlItems.length; i++) {
+        if (!isVisible() && !reduceMotion) return;
+        await sleep(reduceMotion ? 0 : 450);
+        tlItems[i].classList.add('on');
+        tlFill.style.width = `calc(${(i / (tlItems.length - 1)) * 100}% - ${i ? 24 * i / (tlItems.length - 1) : 0}px)`;
+      }
+    }, 0.6);
+
+    /* =========================================================
+       01. 서울 맛집 지도
+       ========================================================= */
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const W = 600, H = 470;
+    const LON0 = 126.755, LON1 = 127.195, LAT0 = 37.415, LAT1 = 37.715;
+    const proj = ([lon, lat]) => [((lon - LON0) / (LON1 - LON0)) * W, ((LAT1 - lat) / (LAT1 - LAT0)) * H];
+    const toPath = (pts, close) => pts.map((p, i) => (i ? 'L' : 'M') + proj(p).map(v => v.toFixed(1)).join(',')).join('') + (close ? 'Z' : '');
+
+    // 단순화한 서울 경계 (경도, 위도)
+    const seoulBoundary = [
+      [127.010, 37.701], [127.050, 37.698], [127.095, 37.690], [127.115, 37.662], [127.104, 37.632],
+      [127.118, 37.604], [127.112, 37.580], [127.150, 37.578], [127.183, 37.566], [127.168, 37.540],
+      [127.145, 37.517], [127.150, 37.494], [127.120, 37.470], [127.084, 37.462], [127.068, 37.433],
+      [127.032, 37.430], [126.990, 37.446], [126.960, 37.440], [126.930, 37.455], [126.900, 37.448],
+      [126.868, 37.468], [126.830, 37.476], [126.812, 37.500], [126.790, 37.522], [126.768, 37.548],
+      [126.795, 37.575], [126.825, 37.590], [126.858, 37.598], [126.880, 37.612], [126.905, 37.640],
+      [126.935, 37.652], [126.960, 37.672], [126.985, 37.690]
+    ];
+    const hanRiver = [
+      [126.770, 37.588], [126.815, 37.575], [126.858, 37.558], [126.893, 37.546], [126.922, 37.536],
+      [126.948, 37.524], [126.975, 37.516], [127.000, 37.512], [127.022, 37.522], [127.045, 37.530],
+      [127.070, 37.524], [127.095, 37.526], [127.115, 37.540], [127.135, 37.556], [127.180, 37.570]
+    ];
+    document.getElementById('seoulShape').setAttribute('d', toPath(seoulBoundary, true));
+    document.getElementById('hanRiver').setAttribute('d', toPath(hanRiver));
+    const [rlx, rly] = proj([126.968, 37.507]);
+    const riverLabel = document.getElementById('riverLabel');
+    riverLabel.setAttribute('x', rlx); riverLabel.setAttribute('y', rly + 22);
+
+    const spots = [
+      ['성수', '수제버거', 127.056, 37.544], ['을지로', '노포 골뱅이', 126.991, 37.566],
+      ['연남', '생면 파스타', 126.924, 37.563], ['강남역', '숙성 삼겹살', 127.027, 37.498],
+      ['이태원', '멕시칸 타코', 126.994, 37.534], ['망원', '시장 칼국수', 126.904, 37.556],
+      ['익선동', '한옥 디저트', 126.990, 37.574], ['여의도', '평양냉면', 126.925, 37.524],
+      ['잠실', '송리단길 브런치', 127.106, 37.509], ['서촌', '수제 만두', 126.970, 37.580],
+      ['압구정', '오마카세', 127.030, 37.527], ['문래', '창고 와인바', 126.896, 37.517],
+      ['건대', '양꼬치', 127.069, 37.541], ['혜화', '대학로 돈가스', 127.002, 37.582],
+      ['신림', '순대타운', 126.930, 37.484], ['목동', '우동 전문점', 126.875, 37.530],
+      ['왕십리', '곱창 골목', 127.037, 37.561], ['노원', '닭갈비', 127.062, 37.655],
+      ['마곡', '베이커리 카페', 126.833, 37.560], ['용산', '용리단길 베트남', 126.968, 37.530],
+      ['한남', '스페셜티 커피', 127.003, 37.537], ['신사', '가로수길 비스트로', 127.022, 37.519],
+      ['성북', '성북동 빵집', 127.000, 37.593], ['천호', '주꾸미 골목', 127.124, 37.538],
+      ['사당', '해장국', 126.981, 37.477], ['수유', '숯불 갈비', 127.025, 37.638],
+      ['합정', '이자카야', 126.914, 37.549], ['방이', '먹자골목 족발', 127.112, 37.514]
+    ];
+    const pinsG = document.getElementById('pins');
+    const countEl = document.getElementById('foodCount');
+    const feed = document.getElementById('foodFeed');
+
+    function addPin([, , lon, lat], hot) {
+      const [x, y] = proj([lon, lat]);
+      const g = document.createElementNS(SVGNS, 'g');
+      g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+      g.innerHTML = `
+        <ellipse class="pin-shadow" cx="0" cy="0" rx="6" ry="2.5"></ellipse>
+        <circle class="pin-ring" cx="0" cy="0" r="10"></circle>
+        <g class="pin-inner${hot ? ' hot' : ''}">
+          <path class="pin-body" d="M0,0 C-4,-6 -10,-11 -10,-18 A10,10 0 1 1 10,-18 C10,-11 4,-6 0,0Z"></path>
+          <circle cx="0" cy="-18" r="4" fill="#fff"></circle>
+        </g>`;
+      pinsG.appendChild(g);
+    }
+    function pushFeed(area, food) {
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="dot">📍</span><span><b>${area}</b> · ${food}</span><span class="tag">발굴 완료</span>`;
+      feed.prepend(li);
+      while (feed.children.length > 3) feed.lastElementChild.remove();
+    }
+
+    if (reduceMotion) {
+      spots.forEach(s => addPin(s));
+      countEl.textContent = spots.length;
+      spots.slice(-3).forEach(s => pushFeed(s[0], s[1]));
+    } else {
+      whenVisible(document.getElementById('seoulMap'), async isVisible => {
+        while (isVisible()) {
+          pinsG.classList.remove('fade'); pinsG.innerHTML = ''; feed.innerHTML = ''; countEl.textContent = 0;
+          for (let i = 0; i < spots.length; i++) {
+            if (!isVisible()) return;
+            addPin(spots[i], i % 7 === 0);
+            countEl.textContent = i + 1;
+            pushFeed(spots[i][0], spots[i][1]);
+            await sleep(420);
+          }
+          await sleep(2800);
+          pinsG.classList.add('fade');
+          await sleep(700);
+        }
+      });
+    }
+
+    /* =========================================================
+       02. AI 에이전트 온라인 부업
+       ========================================================= */
+    const services = [
+      { name: '유튜브',       icon: '▶️', x: 50, y: 9,  tasks: ['트렌드 키워드 분석', '쇼츠 대본 · 편집 자동화', '업로드 · 썸네일 A/B 테스트'] },
+      { name: '릴스',         icon: '🎬', x: 88, y: 38, tasks: ['숏폼 영상 컷 편집', '자막 · 해시태그 생성', '업로드 예약'] },
+      { name: '중고거래',     icon: '🛍️', x: 77, y: 88, tasks: ['중고 시세 분석', '판매글 자동 작성', '채팅 문의 응대'] },
+      { name: '블로그',       icon: '✍️', x: 23, y: 88, tasks: ['체험단 리뷰 초안 작성', '검색 키워드 최적화'] },
+      { name: '스마트스토어', icon: '🛒', x: 12, y: 38, tasks: ['상품 소싱 리서치', '상세페이지 문구 생성'] }
+    ];
+    const agentEl = document.getElementById('agent');
+    const linesSvg = document.getElementById('agentLines');
+    const logEl = document.getElementById('agentLog');
+    services.forEach(s => {
+      const line = document.createElementNS(SVGNS, 'line');
+      line.setAttribute('x1', 50); line.setAttribute('y1', 50);
+      line.setAttribute('x2', s.x); line.setAttribute('y2', s.y);
+      linesSvg.appendChild(line); s.line = line;
+      const node = document.createElement('div');
+      node.className = 'node';
+      node.style.left = s.x + '%'; node.style.top = s.y + '%';
+      node.innerHTML = `<div class="ic">${s.icon}</div><span>${s.name}</span>`;
+      agentEl.appendChild(node); s.node = node;
+    });
+    function logRow(svc, task) {
+      const row = document.createElement('div');
+      row.innerHTML = `<span class="who">[${svc}]</span><span>${task}</span><span class="run">진행 중…</span>`;
+      logEl.appendChild(row);
+      while (logEl.children.length > 5) logEl.firstElementChild.remove();
+      return row;
+    }
+    if (reduceMotion) {
+      services.forEach(s => { s.node.classList.add('on'); logRow(s.name, s.tasks[0]).querySelector('.run').outerHTML = '<span class="ok">완료 ✓</span>'; });
+    } else {
+      whenVisible(agentEl, async isVisible => {
+        let round = 0;
+        while (isVisible()) {
+          for (const s of services) {
+            if (!isVisible()) return;
+            s.node.classList.add('on'); s.line.classList.add('on');
+            const row = logRow(s.name, s.tasks[round % s.tasks.length]);
+            await sleep(1100);
+            row.querySelector('.run').outerHTML = '<span class="ok">완료 ✓</span>';
+            await sleep(350);
+            s.node.classList.remove('on'); s.line.classList.remove('on');
+          }
+          round++;
+        }
+      });
+    }
+
+    /* =========================================================
+       03. 취업 컨설팅
+       ========================================================= */
+    const cases = [
+      { co: 'SK',         name: '지원자 A', job: '마케팅 직무',      avatar: '🙋' },
+      { co: '삼성',       name: '지원자 B', job: '반도체 공정 직무', avatar: '👩‍💻' },
+      { co: '네이버',     name: '지원자 C', job: '서비스 기획 직무', avatar: '🧑‍💼' },
+      { co: '카카오',     name: '지원자 D', job: 'SW 개발 직무',     avatar: '👨‍💻' },
+      { co: 'LG',         name: '지원자 E', job: '인사 직무',        avatar: '🙋‍♀️' },
+      { co: '현대자동차', name: '지원자 F', job: '연구개발 직무',    avatar: '🧑‍🔧' }
+    ];
+    const $ = id => document.getElementById(id);
+    const cEls = {
+      avatar: $('cAvatar'), name: $('cName'), job: $('cJob'), goal: $('cGoal'), bar: $('cBar'),
+      steps: [...document.querySelectorAll('#cSteps li')], pass: $('cPass'), passText: $('cPassText'),
+      passSub: $('cPassSub'), list: $('cCompanies')
+    };
+    const chips = cases.map(c => {
+      const el = document.createElement('span');
+      el.className = 'co'; el.textContent = c.co;
+      cEls.list.appendChild(el);
+      return el;
+    });
+    function setCase(c) {
+      cEls.avatar.textContent = c.avatar; cEls.name.textContent = c.name;
+      cEls.job.textContent = c.job; cEls.goal.textContent = c.co;
+    }
+    function setPass(c) {
+      cEls.pass.classList.toggle('show', !!c);
+      cEls.passSub.textContent = c ? '🎉 축하합니다!' : '컨설팅 진행 중';
+      cEls.passText.textContent = c ? `${c.co} 최종 합격` : '최종 합격까지 함께 달려요';
+    }
+    if (reduceMotion) {
+      setCase(cases[0]); cEls.bar.style.width = '100%';
+      cEls.steps.forEach(li => li.classList.add('done'));
+      setPass(cases[0]); chips.forEach(ch => ch.classList.add('done'));
+    } else {
+      whenVisible($('cSteps'), async isVisible => {
+        while (isVisible()) {
+          chips.forEach(ch => ch.className = 'co');
+          for (let i = 0; i < cases.length; i++) {
+            if (!isVisible()) return;
+            setCase(cases[i]); chips[i].classList.add('now'); setPass(null);
+            cEls.bar.style.width = '0%'; cEls.steps.forEach(li => li.className = '');
+            await sleep(400);
+            for (let s = 0; s < cEls.steps.length; s++) {
+              cEls.steps[s].classList.add('now');
+              await sleep(550);
+              cEls.steps[s].className = 'done';
+              cEls.bar.style.width = ((s + 1) / cEls.steps.length * 100) + '%';
+            }
+            setPass(cases[i]); chips[i].className = 'co done';
+            await sleep(1700);
+          }
+          await sleep(1000);
+        }
+      });
+    }
+
+    $('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
