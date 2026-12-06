@@ -3,3 +3,7 @@ picture/original/
 picture/*.md
 Gemini_Generated_Image_*.png
 event_info.txt
+
+# 설정용 파일 (사이트에는 필요 없음)
+google-apps-script.gs
+지원서_설정방법.md

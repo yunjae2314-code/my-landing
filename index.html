@@ -62,6 +62,7 @@
       transition: background .2s, transform .15s, box-shadow .2s;
     }
     .btn:active { transform: scale(.97); }
+    .btn:focus-visible { outline: 3px solid rgba(49,130,246,.4); outline-offset: 2px; }
     .btn-primary { background: var(--blue); color: #fff; }
     .btn-primary:hover { background: var(--blue-dark); box-shadow: 0 10px 24px rgba(49,130,246,.35); }
     .btn-secondary { background: var(--blue-light); color: var(--blue); }
@@ -469,6 +470,108 @@
     footer .brand-text b { font-size: 1.05rem; }
 
     /* =========================================================
+       APPLY (step-by-step survey sheet)
+       ========================================================= */
+    .apply {
+      position: fixed; inset: 0; z-index: 300; display: grid; place-items: center;
+      background: rgba(5,14,31,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .apply.open { opacity: 1; pointer-events: auto; }
+    .apply-panel {
+      position: relative; width: min(500px, 100%); height: min(720px, 92vh);
+      background: #fff; border-radius: 28px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transform: translateY(40px) scale(.98); transition: transform .45s var(--ease);
+      box-shadow: 0 30px 80px rgba(0,0,0,.3);
+    }
+    .apply.open .apply-panel { transform: none; }
+    .apply-top { display: flex; align-items: center; gap: 12px; padding: 16px 16px 0; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px; border: 0; background: none; cursor: pointer;
+      font-size: 1.25rem; color: var(--g700); display: grid; place-items: center; flex: none;
+    }
+    .icon-btn:hover { background: var(--g100); }
+    .icon-btn[disabled] { visibility: hidden; }
+    .apply-bar { flex: 1; height: 6px; border-radius: 99px; background: var(--g100); overflow: hidden; }
+    .apply-bar i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 99px; transition: width .45s var(--ease); }
+    .apply-body { position: relative; flex: 1; overflow: hidden; }
+    .q {
+      position: absolute; inset: 0; padding: 30px 26px 20px; overflow-y: auto;
+      opacity: 0; transform: translateX(40px); pointer-events: none;
+      transition: opacity .35s var(--ease), transform .45s var(--ease);
+    }
+    .q.prev { transform: translateX(-40px); }
+    .q.active { opacity: 1; transform: none; pointer-events: auto; }
+    .q .step-no { font-size: .9rem; font-weight: 700; color: var(--blue); }
+    .q h2 { margin-top: 6px; font-size: clamp(1.4rem, 4.6vw, 1.7rem); font-weight: 800; line-height: 1.35; letter-spacing: -.03em; }
+    .q .hint { margin-top: 8px; color: var(--g600); font-size: .95rem; }
+    .field { margin-top: 26px; }
+    .field + .field { margin-top: 18px; }
+    .field label { display: block; font-size: .88rem; font-weight: 600; color: var(--g600); margin-bottom: 6px; }
+    .field label em { font-style: normal; color: var(--g400); font-weight: 500; }
+    .input {
+      width: 100%; border: 0; border-bottom: 2px solid var(--g200); border-radius: 0;
+      padding: 10px 2px; font: inherit; font-size: 1.3rem; font-weight: 600; color: var(--g900);
+      background: transparent; outline: none; transition: border-color .2s;
+    }
+    .input::placeholder { color: var(--g300); font-weight: 500; }
+    .input:focus { border-color: var(--blue); }
+    .input.bad { border-color: var(--red); }
+    textarea.input {
+      font-size: 1.05rem; font-weight: 500; line-height: 1.6; resize: none; min-height: 150px;
+      border: 2px solid var(--g200); border-radius: 16px; padding: 14px 16px;
+    }
+    .count { margin-top: 6px; text-align: right; font-size: .82rem; color: var(--g500); }
+    .opts { display: grid; gap: 10px; margin-top: 24px; }
+    .opt { position: relative; display: block; cursor: pointer; }
+    .opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt-box {
+      display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px;
+      background: var(--g50); border: 2px solid transparent; transition: .2s;
+    }
+    .opt-box .oi { width: 44px; height: 44px; border-radius: 14px; background: #fff; display: grid; place-items: center; font-size: 1.4rem; flex: none; }
+    .opt-box b { display: block; font-size: 1.05rem; }
+    .opt-box small { color: var(--g600); font-size: .86rem; }
+    .opt-box .tick {
+      margin-left: auto; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--g300);
+      display: grid; place-items: center; color: #fff; font-size: .75rem; font-weight: 800; flex: none; transition: .2s;
+    }
+    .opt input:checked + .opt-box { background: var(--blue-light); border-color: var(--blue); }
+    .opt input:checked + .opt-box .tick { background: var(--blue); border-color: var(--blue); }
+    .opt input:focus-visible + .opt-box { outline: 3px solid rgba(49,130,246,.35); }
+    .summary { list-style: none; margin-top: 22px; border-radius: 18px; background: var(--g50); padding: 6px 18px; }
+    .summary li { display: flex; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--g100); font-size: .94rem; }
+    .summary li:last-child { border: 0; }
+    .summary span { color: var(--g500); flex: none; width: 76px; }
+    .summary b { font-weight: 600; color: var(--g800); word-break: break-all; white-space: pre-line; }
+    .consent { margin-top: 16px; border: 2px solid var(--g200); border-radius: 18px; padding: 14px 16px; transition: border-color .2s; }
+    .consent.bad { border-color: var(--red); }
+    .consent label { display: flex; align-items: center; gap: 12px; font-weight: 700; cursor: pointer; }
+    .consent input { width: 22px; height: 22px; accent-color: var(--blue); flex: none; }
+    .consent details { margin-top: 10px; font-size: .84rem; color: var(--g600); }
+    .consent summary { cursor: pointer; color: var(--g500); font-weight: 600; }
+    .consent dl { margin-top: 8px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+    .consent dt { color: var(--g500); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .apply-bottom { padding: 12px 20px 20px; }
+    .apply-err { min-height: 22px; margin-bottom: 8px; color: var(--red); font-size: .9rem; font-weight: 600; text-align: center; }
+    .btn-block { width: 100%; }
+    .btn[disabled] { opacity: .6; pointer-events: none; }
+    .apply-done {
+      position: absolute; inset: 0; background: #fff; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px 26px;
+      opacity: 0; pointer-events: none; transition: opacity .4s;
+    }
+    .apply-done.show { opacity: 1; pointer-events: auto; }
+    .apply-done img { width: 120px; filter: drop-shadow(0 8px 20px rgba(49,130,246,.35)); animation: floatS 4s ease-in-out infinite; }
+    .apply-done h2 { margin-top: 24px; font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; }
+    .apply-done p { margin-top: 10px; color: var(--g600); }
+    .apply-done .btn { margin-top: 32px; width: 100%; }
+    body.lock { overflow: hidden; }
+    .join-apply { display: inline-flex; margin-top: 6px; }
+
+    /* =========================================================
        Responsive
        ========================================================= */
     @media (max-width: 960px) {
@@ -517,6 +620,9 @@
       .map-counter b { font-size: 1.2rem; }
       .cta-band { border-radius: 24px; padding: 56px 20px; }
       .foot { flex-direction: column; align-items: flex-start; }
+      .apply { place-items: end stretch; }
+      .apply-panel { width: 100%; height: 100%; height: 100dvh; border-radius: 0; }
+      .q { padding: 24px 22px 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .fade-up { opacity: 1; transform: none; transition: none; }
@@ -539,7 +645,7 @@
         <li><a href="#business">사업영역</a></li>
         <li><a href="#join">참여방법</a></li>
       </ul>
-      <a href="https://forms.gle/example" target="_blank" rel="noopener" class="btn btn-primary btn-sm">서베이 참여하기</a>
+      <a href="#apply" class="btn btn-primary btn-sm">서베이 참여하기</a>
       <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
     </nav>
   </header>
@@ -554,7 +660,7 @@
         <p class="desc fade-up" style="--d:.2s">빙수특공대 — 따분한 직장생활에서 네트워킹능력 및 개인능력 향상을 하고싶은 누구나 참여 가능</p>
         <p class="target fade-up" style="--d:.25s">대상: 빙수특공대에 관심 있는 누구나</p>
         <div class="hero-btns fade-up" style="--d:.35s">
-          <a href="https://forms.gle/example" target="_blank" rel="noopener" class="btn btn-primary">서베이 참여하기</a>
+          <a href="#apply" class="btn btn-primary">서베이 참여하기</a>
           <a href="#join" class="btn btn-glass">참여 방법 보기</a>
         </div>
       </div>
@@ -794,11 +900,11 @@
       <div class="join-steps sec-body">
         <div class="j-step spot fade-up" style="background:var(--g50)"><div class="no">1</div><h3>페이지 둘러보기</h3></div>
         <div class="j-step spot fade-up" style="--d:.1s;background:var(--g50)"><div class="no">2</div><h3>"서베이 참여하기" 버튼 클릭</h3></div>
-        <div class="j-step spot fade-up" style="--d:.2s;background:var(--g50)"><div class="no">3</div><h3>구글 폼에 지원</h3></div>
+        <div class="j-step spot fade-up" style="--d:.2s;background:var(--g50)"><div class="no">3</div><h3>지원서 작성 · 제출</h3></div>
       </div>
       <div class="join-info">
         <div class="info fade-up" style="background:var(--g50)"><span>일정</span><p>합격자 발표: 응모 마감 후 1주 이내 (개별 연락)</p></div>
-        <div class="info fade-up" style="--d:.1s;background:var(--g50)"><span>구글 폼 링크</span><p><a href="https://forms.gle/example" target="_blank" rel="noopener">https://forms.gle/example</a></p></div>
+        <div class="info fade-up" style="--d:.1s;background:var(--g50)"><span>지원서</span><p>이름 · 연락처 · 직무 · 관심 분야 · 참여 동기</p><a href="#apply" class="btn btn-primary btn-sm join-apply">지원서 바로 작성하기 →</a></div>
       </div>
 
       <div class="cta-band fade-up" style="margin-top:56px">
@@ -806,11 +912,117 @@
         <h2 class="title">당신도 빙수특공대에<br>들어올수있습니다.</h2>
         <p class="desc">빙수특공대 — 따분한 직장생활에서 네트워킹능력 및 개인능력 향상을 하고싶은 누구나 참여 가능</p>
         <div class="hero-btns">
-          <a href="https://forms.gle/example" target="_blank" rel="noopener" class="btn btn-primary">서베이 참여하기</a>
+          <a href="#apply" class="btn btn-primary">서베이 참여하기</a>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- ================= APPLY (지원서) ================= -->
+  <div class="apply" id="apply" role="dialog" aria-modal="true" aria-label="빙수특공대 지원서" aria-hidden="true">
+    <div class="apply-panel">
+      <div class="apply-top">
+        <button type="button" class="icon-btn" id="applyBack" aria-label="이전 질문">←</button>
+        <div class="apply-bar"><i id="applyBar"></i></div>
+        <button type="button" class="icon-btn" id="applyClose" aria-label="지원서 닫기">✕</button>
+      </div>
+
+      <form class="apply-body" id="applyForm" novalidate>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="q" data-check="name">
+          <span class="step-no">1 / 6</span>
+          <h2>반가워요!<br>이름을 알려주세요</h2>
+          <div class="field">
+            <label for="fName">이름</label>
+            <input class="input" id="fName" name="name" autocomplete="name" maxlength="30" placeholder="홍길동">
+          </div>
+        </div>
+
+        <div class="q" data-check="contact">
+          <span class="step-no">2 / 6</span>
+          <h2>연락받을 번호를<br>알려주세요</h2>
+          <p class="hint">합격자 발표는 응모 마감 후 1주 이내 개별 연락으로 드려요</p>
+          <div class="field">
+            <label for="fPhone">휴대폰 번호</label>
+            <input class="input" id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
+          </div>
+          <div class="field">
+            <label for="fEmail">이메일 <em>(선택)</em></label>
+            <input class="input" id="fEmail" name="email" type="email" autocomplete="email" maxlength="80" placeholder="name@example.com">
+          </div>
+        </div>
+
+        <div class="q" data-check="job">
+          <span class="step-no">3 / 6</span>
+          <h2>지금 어떤 일을<br>하고 계세요?</h2>
+          <div class="field">
+            <label for="fCompany">직장 <em>(선택)</em></label>
+            <input class="input" id="fCompany" name="company" autocomplete="organization" maxlength="40" placeholder="회사 이름">
+          </div>
+          <div class="field">
+            <label for="fRole">직무</label>
+            <input class="input" id="fRole" name="role" autocomplete="organization-title" maxlength="40" placeholder="예: 마케팅, 개발, 영업">
+          </div>
+        </div>
+
+        <div class="q" data-check="interests">
+          <span class="step-no">4 / 6</span>
+          <h2>어떤 활동에<br>관심 있으세요?</h2>
+          <p class="hint">여러 개 골라도 돼요</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="interests" value="맛집 발굴 평가단">
+              <span class="opt-box"><span class="oi">🍽️</span><span><b>맛집 발굴 + 평가단</b><small>서울 숨은 맛집 탐방 · 평가</small></span><span class="tick">✓</span></span></label>
+            <label class="opt"><input type="checkbox" name="interests" value="온라인 부업">
+              <span class="opt-box"><span class="oi">🤖</span><span><b>온라인 부업</b><small>AI 에이전트로 유튜브 · 릴스 · 중고거래</small></span><span class="tick">✓</span></span></label>
+            <label class="opt"><input type="checkbox" name="interests" value="취업 지원 컨설팅">
+              <span class="opt-box"><span class="oi">🎯</span><span><b>취업 지원 컨설팅</b><small>개인 맞춤형 취업 컨설팅</small></span><span class="tick">✓</span></span></label>
+          </div>
+        </div>
+
+        <div class="q" data-check="motive">
+          <span class="step-no">5 / 6</span>
+          <h2>빙수특공대에서<br>얻고 싶은 걸 알려주세요</h2>
+          <p class="hint">네트워킹, 자기계발, 새로운 경험 등 무엇이든 좋아요</p>
+          <div class="field">
+            <label for="fMotive">참여 동기</label>
+            <textarea class="input" id="fMotive" name="motive" maxlength="500" placeholder="자유롭게 적어 주세요 (10자 이상)"></textarea>
+            <div class="count"><span id="motiveCount">0</span> / 500</div>
+          </div>
+        </div>
+
+        <div class="q" data-check="agree">
+          <span class="step-no">6 / 6</span>
+          <h2>마지막으로<br>내용을 확인해 주세요</h2>
+          <ul class="summary" id="applySummary"></ul>
+          <div class="consent" id="consentBox">
+            <label><input type="checkbox" id="fAgree" name="agree" value="Y">[필수] 개인정보 수집 · 이용에 동의해요</label>
+            <details>
+              <summary>자세히 보기</summary>
+              <dl>
+                <dt>수집 항목</dt><dd>이름, 휴대폰 번호, 이메일(선택), 직장(선택), 직무, 관심 분야, 참여 동기</dd>
+                <dt>이용 목적</dt><dd>빙수특공대 지원자 확인 및 합격자 개별 연락</dd>
+                <dt>보유 기간</dt><dd>모집 및 합격자 발표 종료 후 지체 없이 파기</dd>
+              </dl>
+              <p style="margin-top:8px">동의를 거부할 수 있으며, 거부 시 지원이 어려워요.</p>
+            </details>
+          </div>
+        </div>
+      </form>
+
+      <div class="apply-bottom">
+        <p class="apply-err" id="applyErr" role="alert"></p>
+        <button type="button" class="btn btn-primary btn-block" id="applyNext">다음</button>
+      </div>
+
+      <div class="apply-done" id="applyDone">
+        <img src="images/emblem.png" alt="">
+        <h2>지원이 완료됐어요!</h2>
+        <p>빙수특공대에 관심 가져 주셔서 고마워요.<br>합격자 발표: 응모 마감 후 1주 이내 (개별 연락)</p>
+        <button type="button" class="btn btn-primary" id="applyDoneBtn">확인</button>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <div class="container foot">
@@ -826,6 +1038,11 @@
   </footer>
 
   <script>
+    // 새로고침/뒤로가기 때 이전 스크롤 위치(최하단 등)로 복원되지 않고 항상 히어로부터 보이게
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash || location.hash === '#apply' || location.hash === '#home') scrollTo({ top: 0, behavior: 'instant' });
+    addEventListener('pageshow', e => { if (e.persisted && !location.hash) scrollTo({ top: 0, behavior: 'instant' }); });
+
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = matchMedia('(pointer: fine)').matches;
@@ -1181,6 +1398,169 @@
     }
 
     $('year').textContent = new Date().getFullYear();
+
+    /* =========================================================
+       APPLY: 지원서 (구글 시트로 전송)
+       ========================================================= */
+    // 구글 Apps Script 웹 앱 배포 후 받은 URL을 넣어 주세요. (google-apps-script.gs / 지원서_설정방법.md 참고)
+    const SHEET_ENDPOINT = '';
+
+    (function applyForm() {
+      const sheet = $('apply'), form = $('applyForm');
+      const steps = [...form.querySelectorAll('.q')];
+      const bar = $('applyBar'), err = $('applyErr'), next = $('applyNext'), back = $('applyBack');
+      const done = $('applyDone');
+      let cur = 0, lastFocus = null;
+
+      const val = n => (form.elements[n].value || '').trim();
+      const interests = () => [...form.querySelectorAll('input[name="interests"]:checked')].map(i => i.value);
+      const phoneOk = p => /^01[016789]-?\d{3,4}-?\d{4}$/.test(p);
+      const emailOk = e => !e || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+      const checks = {
+        name:      () => val('name').length >= 2 ? '' : ['name', '이름을 2자 이상 입력해 주세요'],
+        contact:   () => !phoneOk(val('phone')) ? ['phone', '휴대폰 번호를 정확히 입력해 주세요']
+                       : !emailOk(val('email')) ? ['email', '이메일 형식을 확인해 주세요'] : '',
+        job:       () => val('role') ? '' : ['role', '직무를 입력해 주세요'],
+        interests: () => interests().length ? '' : [null, '관심 있는 활동을 하나 이상 골라 주세요'],
+        motive:    () => val('motive').length >= 10 ? '' : ['motive', '참여 동기를 10자 이상 적어 주세요'],
+        agree:     () => $('fAgree').checked ? '' : ['agree', '개인정보 수집 · 이용에 동의해 주세요']
+      };
+
+      function show(i, dir = 1) {
+        steps.forEach((s, k) => {
+          s.classList.toggle('active', k === i);
+          s.classList.toggle('prev', k < i);
+          s.setAttribute('aria-hidden', k !== i);
+          s.inert = k !== i;
+        });
+        cur = i;
+        bar.style.width = ((i + 1) / steps.length * 100) + '%';
+        back.disabled = i === 0;
+        next.textContent = i === steps.length - 1 ? '지원서 제출하기' : '다음';
+        err.textContent = '';
+        if (steps[i].dataset.check === 'agree') renderSummary();
+        const f = steps[i].querySelector('input:not(.hp):not([type=checkbox]), textarea');
+        setTimeout(() => (f || next).focus({ preventScroll: true }), 380);
+      }
+
+      function renderSummary() {
+        const rows = [
+          ['이름', val('name')], ['휴대폰', val('phone')], ['이메일', val('email') || '-'],
+          ['직장 · 직무', [val('company'), val('role')].filter(Boolean).join(' · ')],
+          ['관심 분야', interests().join(', ')], ['참여 동기', val('motive')]
+        ];
+        const ul = $('applySummary');
+        ul.innerHTML = '';
+        rows.forEach(([k, v]) => {
+          const li = document.createElement('li');
+          li.innerHTML = '<span></span><b></b>';
+          li.firstChild.textContent = k; li.lastChild.textContent = v;
+          ul.appendChild(li);
+        });
+      }
+
+      function validate() {
+        form.querySelectorAll('.bad').forEach(e => e.classList.remove('bad'));
+        const r = checks[steps[cur].dataset.check]();
+        if (!r) return true;
+        const [field, msg] = r;
+        err.textContent = msg;
+        if (field === 'agree') $('consentBox').classList.add('bad');
+        else if (field) { form.elements[field].classList.add('bad'); form.elements[field].focus(); }
+        return false;
+      }
+
+      async function submit() {
+        if (form.elements.website.value) { finish(); return; }   // 스팸 봇
+        if (!SHEET_ENDPOINT) {
+          err.textContent = '아직 접수 창구가 연결되지 않았어요. 잠시 후 다시 시도해 주세요.';
+          return;
+        }
+        const data = new URLSearchParams({
+          name: val('name'), phone: val('phone'), email: val('email'),
+          company: val('company'), role: val('role'), interests: interests().join(', '),
+          motive: val('motive'), agree: 'Y', page: location.href
+        });
+        next.disabled = true; next.textContent = '보내는 중…';
+        try {
+          // Apps Script는 응답을 교차 출처로 읽기 어려워 no-cors로 전송해요 (전송 실패 시에만 오류)
+          await fetch(SHEET_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data });
+          finish();
+        } catch (e) {
+          err.textContent = '전송에 실패했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+        } finally {
+          next.disabled = false;
+          if (!done.classList.contains('show')) next.textContent = '지원서 제출하기';
+        }
+      }
+
+      function finish() {
+        done.classList.add('show');
+        bar.style.width = '100%';
+        form.reset(); $('motiveCount').textContent = 0;
+        setTimeout(() => $('applyDoneBtn').focus(), 300);
+      }
+
+      function open() {
+        if (sheet.classList.contains('open')) return;
+        lastFocus = document.activeElement;
+        done.classList.remove('show');
+        sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('lock');
+        show(0);
+      }
+      function close() {
+        sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('lock');
+        if (location.hash === '#apply') history.replaceState(null, '', location.pathname + location.search);
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
+      }
+
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href="#apply"]');
+        if (!a) return;
+        e.preventDefault();
+        setMenu(false);
+        open();
+      });
+      if (location.hash === '#apply') open();
+      addEventListener('hashchange', () => { if (location.hash === '#apply') open(); });
+
+      next.addEventListener('click', () => {
+        if (!validate()) return;
+        if (cur < steps.length - 1) show(cur + 1); else submit();
+      });
+      back.addEventListener('click', () => { if (cur > 0) show(cur - 1, -1); });
+      $('applyClose').addEventListener('click', close);
+      $('applyDoneBtn').addEventListener('click', close);
+      sheet.addEventListener('click', e => { if (e.target === sheet) close(); });
+
+      form.addEventListener('submit', e => e.preventDefault());
+      form.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); next.click(); }
+      });
+      document.addEventListener('keydown', e => {
+        if (!sheet.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'Tab') {               // 지원서 안에서만 포커스 이동
+          const f = [...sheet.querySelectorAll('button:not([disabled]), input:not(.hp), textarea, summary')]
+            .filter(el => !el.closest('[inert]') && el.offsetParent !== null);
+          if (!f.length) return;
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      // 휴대폰 번호 자동 하이픈
+      $('fPhone').addEventListener('input', e => {
+        const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+        e.target.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}`;
+      });
+      $('fMotive').addEventListener('input', e => { $('motiveCount').textContent = e.target.value.length; });
+      $('fAgree').addEventListener('change', () => { $('consentBox').classList.remove('bad'); err.textContent = ''; });
+    })();
   </script>
 </body>
 </html>
